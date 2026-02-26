@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Barcode Sticker - Print & Stick on Product</title>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 30px;
+            max-width: 500px;
+            font-size: 14px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .instructions strong {
+            color: #533f03;
+        }
+
+        /* Sticker Container */
+        .sticker-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .sticker {
+            background: #ffffff;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            padding: 24px 32px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .sticker .product-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 2px;
+        }
+
+        .sticker .product-brand {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+
+        .sticker svg {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sticker .product-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #6366f1;
+            margin-top: 12px;
+        }
+
+        .sticker .product-weight {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .sticker .product-mrp {
+            font-size: 13px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #6C5CE7, #0984E3);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 10px;
+            }
+
+            h1,
+            .subtitle,
+            .instructions,
+            .print-btn,
+            .no-print {
+                display: none !important;
+            }
+
+            .sticker {
+                border: 1px solid #000;
+                box-shadow: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .sticker-container {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🏷️ Barcode Sticker for Demo</h1>
+    <p class="subtitle">Print this barcode, cut it, and stick it on a real product for demo</p>
+
+    <div class="instructions">
+        <strong>📋 Instructions:</strong><br>
+        1. Neeche barcode sticker hai — <strong>Print</strong> button click karo<br>
+        2. Print karke <strong>kaatke</strong> kisi bhi product pe <strong>chipka do</strong><br>
+        3. Fir apna app kholo → <strong>Scan page</strong> jaao → <strong>Camera</strong> se scan karo<br>
+        4. Product ka detail aa jayega + <strong>Add to Cart</strong> karo<br>
+        5. Maam ko dikha do! 🎉
+    </div>
+
+    <div class="sticker-container">
+
+        <!-- Sticker 1: Tata Salt -->
+        <div class="sticker">
+            <div class="product-name">Tata Salt (1kg)</div>
+            <div class="product-brand">Tata · Groceries</div>
+            <svg id="barcode1"></svg>
+            <div class="product-price">₹28</div>
+            <div class="product-mrp">MRP: ₹30</div>
+            <div class="product-weight">1kg</div>
+        </div>
+
+        <!-- Sticker 2: Coca-Cola -->
+        <div class="sticker">
+            <div class="product-name">Coca-Cola (750ml)</div>
+            <div class="product-brand">Coca-Cola · Beverages</div>
+            <svg id="barcode2"></svg>
+            <div class="product-price">₹40</div>
+            <div class="product-mrp">MRP: ₹40</div>
+            <div class="product-weight">750ml</div>
+        </div>
+
+        <!-- Sticker 3: Cadbury Dairy Milk -->
+        <div class="sticker">
+            <div class="product-name">Cadbury Dairy Milk (110g)</div>
+            <div class="product-brand">Cadbury · Snacks</div>
+            <svg id="barcode3"></svg>
+            <div class="product-price">₹99</div>
+            <div class="product-mrp">MRP: ₹110</div>
+            <div class="product-weight">110g</div>
+        </div>
+
+        <!-- Sticker 4: Amul Butter -->
+        <div class="sticker">
+            <div class="product-name">Amul Butter (500g)</div>
+            <div class="product-brand">Amul · Dairy</div>
+            <svg id="barcode4"></svg>
+            <div class="product-price">₹260</div>
+            <div class="product-mrp">MRP: ₹280</div>
+            <div class="product-weight">500g</div>
+        </div>
+
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print All Stickers</button>
+
+    <p class="no-print" style="margin-top:20px;color:#999;font-size:13px;">
+        Print → Cut → Stick on product → Open app → Scan → Demo complete! ✅
+    </p>
+
+    <script>
+        // Generate all barcodes
+        JsBarcode("#barcode1", "8901058847123", {
+            format: "code128", width: 2, height: 70, displayValue: true, fontSize: 14,
+            font: "Inter", textMargin: 6, background: "#ffffff", lineColor: "#1a1a2e"
+        });
+        JsBarcode("#barcode2", "5449000000996", {
+            format: "code128", width: 2, height: 70, displayValue: true, fontSize: 14,
+            font: "Inter", textMargin: 6, background: "#ffffff", lineColor: "#1a1a2e"
+        });
+        JsBarcode("#barcode3", "8901058016789", {
+            format: "code128", width: 2, height: 70, displayValue: true, fontSize: 14,
+            font: "Inter", textMargin: 6, background: "#ffffff", lineColor: "#1a1a2e"
+        });
+        JsBarcode("#barcode4", "8901058009012", {
+            format: "code128", width: 2, height: 70, displayValue: true, fontSize: 14,
+            font: "Inter", textMargin: 6, background: "#ffffff", lineColor: "#1a1a2e"
+        });
+    </script>
+
+</body>
+
+</html>

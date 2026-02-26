@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Scan & Go - Smart Self-Checkout System for modern retail stores. Scan products, manage cart, and checkout seamlessly.">
+  <title>Scan & Go | Smart Self-Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-content">
+      <div class="scanner-animation">
+        <div class="scanner-line"></div>
+        <span class="material-symbols-outlined loader-icon">qr_code_scanner</span>
+      </div>
+      <h2>Scan & Go</h2>
+      <p>Loading your shopping experience...</p>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand" onclick="navigateTo('home')">
+        <span class="material-symbols-outlined">qr_code_scanner</span>
+        <span class="brand-text">Scan<span class="brand-accent">&</span>Go</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#" onclick="navigateTo('home')" class="nav-link active" data-page="home">
+          <span class="material-symbols-outlined">home</span> Home
+        </a>
+        <a href="#" onclick="navigateTo('scan')" class="nav-link" data-page="scan">
+          <span class="material-symbols-outlined">qr_code_scanner</span> Scan
+        </a>
+        <a href="#" onclick="navigateTo('products')" class="nav-link" data-page="products">
+          <span class="material-symbols-outlined">inventory_2</span> Products
+        </a>
+        <a href="#" onclick="navigateTo('cart')" class="nav-link" data-page="cart">
+          <span class="material-symbols-outlined">shopping_cart</span> Cart
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Theme">
+          <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+        </button>
+        <div class="user-menu" id="userMenu" style="display:none;">
+          <button class="user-btn" onclick="toggleUserDropdown()">
+            <span class="material-symbols-outlined">account_circle</span>
+            <span id="userName">User</span>
+          </button>
+          <div class="dropdown" id="userDropdown">
+            <a href="#" onclick="navigateTo('profile')"><span class="material-symbols-outlined">person</span>
+              Profile</a>
+            <a href="#" onclick="navigateTo('orders')"><span class="material-symbols-outlined">receipt_long</span> My
+              Orders</a>
+            <hr>
+            <a href="#" onclick="logout()"><span class="material-symbols-outlined">logout</span> Logout</a>
+          </div>
+        </div>
+        <div class="auth-buttons" id="authButtons">
+          <button class="btn btn-outline" onclick="navigateTo('login')">Login</button>
+          <button class="btn btn-primary" onclick="navigateTo('register')">Sign Up</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="mainContent">
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">🚀 India's Smart Checkout Revolution</div>
+          <h1>Shop Smarter with <span class="gradient-text">Scan & Go</span></h1>
+          <p class="hero-subtitle">Scan products with your phone camera, build your cart digitally, and checkout
+            instantly — no queues, no wait. The future of retail is here.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="navigateTo('scan')">
+              <span class="material-symbols-outlined">qr_code_scanner</span> Start Scanning
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="navigateTo('products')">
+              <span class="material-symbols-outlined">storefront</span> Browse Products
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Products</span></div>
+            <div class="stat"><span class="stat-number">10K+</span><span class="stat-label">Happy Customers</span></div>
+            <div class="stat"><span class="stat-number">99.9%</span><span class="stat-label">Uptime</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div class="mock-scanner">
+                <div class="mock-scan-line"></div>
+                <span class="material-symbols-outlined"
+                  style="font-size:64px;color:var(--primary)">qr_code_scanner</span>
+              </div>
+              <p style="text-align:center;color:var(--text-secondary);margin-top:12px;">Point camera at barcode</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="features-section">
+        <h2 class="section-title">Why Choose <span class="gradient-text">Scan & Go</span>?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">qr_code_scanner</span></div>
+            <h3>Instant Scanning</h3>
+            <p>Scan any barcode using your phone camera. Product details appear instantly.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">shopping_cart</span></div>
+            <h3>Smart Cart</h3>
+            <p>Auto-calculated totals with tax, discounts, and coupon support in real-time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">payments</span></div>
+            <h3>Quick Checkout</h3>
+            <p>Pay via Card, UPI, or Wallet simulation. Get digital receipt instantly.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+            <h3>Digital Invoice</h3>
+            <p>Auto-generated PDF invoices with QR codes sent to your email.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">psychology</span></div>
+            <h3>AI Recommendations</h3>
+            <p>Smart product suggestions based on your shopping patterns.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><span class="material-symbols-outlined">security</span></div>
+            <h3>Secure & Safe</h3>
+            <p>Enterprise-grade security with JWT auth, encryption, and fraud detection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="recommendations-section" id="recommendationsSection" style="display:none;">
+        <h2 class="section-title">Recommended <span class="gradient-text">For You</span></h2>
+        <div class="products-scroll" id="recommendedProducts"></div>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="page-login" class="page">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <span class="material-symbols-outlined auth-icon">login</span>
+            <h2>Welcome Back</h2>
+            <p>Login to continue shopping</p>
+          </div>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">email</span>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">lock</span>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+              <span class="material-symbols-outlined">login</span> Login
+            </button>
+            <p class="auth-footer">Don't have an account? <a href="#" onclick="navigateTo('register')">Sign Up</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="page-register" class="page">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <span class="material-symbols-outlined auth-icon">person_add</span>
+            <h2>Create Account</h2>
+            <p>Join the smart checkout revolution</p>
+          </div>
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">person</span>
+                <input type="text" id="regName" placeholder="Your full name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">email</span>
+                <input type="email" id="regEmail" placeholder="Enter your email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">phone</span>
+                <input type="tel" id="regPhone" placeholder="10-digit phone number">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-icon">
+                <span class="material-symbols-outlined">lock</span>
+                <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+              <span class="material-symbols-outlined">person_add</span> Create Account
+            </button>
+            <p class="auth-footer">Already have an account? <a href="#" onclick="navigateTo('login')">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCAN PAGE -->
+    <section id="page-scan" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">qr_code_scanner</span> Scan Products</h1>
+          <p>Scan barcode with camera, enter manually, or use AI smart search</p>
+        </div>
+        <div class="scan-layout">
+          <div class="scan-main">
+            <div class="scan-card">
+              <div class="scan-tabs">
+                <button class="scan-tab active" onclick="switchScanTab('camera')">
+                  <span class="material-symbols-outlined">photo_camera</span> Camera
+                </button>
+                <button class="scan-tab" onclick="switchScanTab('manual')">
+                  <span class="material-symbols-outlined">keyboard</span> Manual
+                </button>
+                <button class="scan-tab" onclick="switchScanTab('search')">
+                  <span class="material-symbols-outlined">psychology</span> AI Search
+                </button>
+              </div>
+
+              <!-- Camera Scan Tab -->
+              <div id="cameraScanTab" class="scan-tab-content active">
+                <div id="qrScannerRegion" class="qr-scanner-region"></div>
+                <button class="btn btn-primary btn-full" onclick="startScanner()" id="startScanBtn">
+                  <span class="material-symbols-outlined">photo_camera</span> Start Camera
+                </button>
+                <p class="scanner-hint">Point your camera at any barcode (EAN-13, UPC, QR Code)</p>
+              </div>
+
+              <!-- Manual Entry Tab -->
+              <div id="manualScanTab" class="scan-tab-content">
+                <div class="form-group">
+                  <label>Enter Barcode Number</label>
+                  <div class="input-icon">
+                    <span class="material-symbols-outlined">dialpad</span>
+                    <input type="text" id="manualBarcode" placeholder="e.g. 8901058847123">
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="lookupBarcode()">
+                  <span class="material-symbols-outlined">search</span> Find Product
+                </button>
+                <div class="quick-barcodes">
+                  <p class="quick-label">Quick Test Barcodes:</p>
+                  <div class="quick-chips">
+                    <button class="chip"
+                      onclick="document.getElementById('manualBarcode').value='8901058847123';lookupBarcode()">Tata
+                      Salt</button>
+                    <button class="chip"
+                      onclick="document.getElementById('manualBarcode').value='5449000000996';lookupBarcode()">Coca-Cola</button>
+                    <button class="chip"
+                      onclick="document.getElementById('manualBarcode').value='8901058013456';lookupBarcode()">Lay's
+                      Chips</button>
+                    <button class="chip"
+                      onclick="document.getElementById('manualBarcode').value='8901058009012';lookupBarcode()">Amul
+                      Butter</button>
+                    <button class="chip"
+                      onclick="document.getElementById('manualBarcode').value='8901058016789';lookupBarcode()">Dairy
+                      Milk</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Smart Search Tab -->
+              <div id="smartSearchTab" class="scan-tab-content">
+                <div class="form-group">
+                  <label><span class="material-symbols-outlined"
+                      style="font-size:18px;vertical-align:middle">psychology</span> AI Smart Search</label>
+                  <div class="input-icon">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" id="smartSearchInput" placeholder="Search by name, brand, category..."
+                      onkeyup="if(event.key==='Enter') smartSearch()">
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="smartSearch()">
+                  <span class="material-symbols-outlined">auto_awesome</span> AI Search
+                </button>
+                <div id="smartSearchResults" class="smart-search-results"></div>
+              </div>
+            </div>
+
+            <!-- Scanned Product Detail -->
+            <div class="scanned-product" id="scannedProduct" style="display:none;">
+              <div class="product-detail-card">
+                <div class="product-detail-img">
+                  <img id="scannedImg" src="/assets/images/default-product.png" alt="Product">
+                </div>
+                <div class="product-detail-info">
+                  <span class="product-source" id="productSource">Internal DB</span>
+                  <h3 id="scannedName">Product Name</h3>
+                  <p class="product-brand" id="scannedBrand">Brand</p>
+                  <p class="product-barcode-label" id="scannedBarcode">Barcode: ---</p>
+                  <div class="product-meta">
+                    <span class="badge" id="scannedCategory">Category</span>
+                    <span class="product-weight" id="scannedWeight">Weight</span>
+                  </div>
+                  <div class="product-pricing">
+                    <span class="product-price" id="scannedPrice">₹0</span>
+                    <span class="product-mrp" id="scannedMrp">₹0</span>
+                    <span class="product-discount" id="scannedDiscount">0% OFF</span>
+                  </div>
+                  <p class="product-stock" id="scannedStock">In Stock</p>
+                  <button class="btn btn-primary" onclick="addScannedToCart()" id="addScannedBtn">
+                    <span class="material-symbols-outlined">add_shopping_cart</span> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="ai-insights-section" id="aiInsightsSection" style="display:none;">
+              <h3><span class="material-symbols-outlined">auto_awesome</span> AI Insights</h3>
+              <div id="aiPriceInsight"></div>
+              <div id="aiTagsContainer" class="ai-tags-row"></div>
+            </div>
+
+            <!-- Frequently Bought Together -->
+            <div class="related-products-section" id="relatedProductsSection" style="display:none;">
+              <h3><span class="material-symbols-outlined">shopping_bag</span> Frequently Bought Together</h3>
+              <div class="related-products-grid" id="relatedProductsGrid"></div>
+            </div>
+          </div>
+
+          <!-- Scan History Sidebar -->
+          <div class="scan-history-panel">
+            <h3><span class="material-symbols-outlined">history</span> Scan History</h3>
+            <div id="scanHistoryList">
+              <p class="empty-history">No items scanned yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section id="page-products" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">inventory_2</span> All Products</h1>
+          <p>Browse our complete product catalog</p>
+        </div>
+        <div class="products-filters">
+          <div class="search-bar">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" id="productSearch" placeholder="Search products..." oninput="searchProducts()">
+          </div>
+          <div class="filter-group">
+            <select id="categoryFilter" onchange="filterProducts()">
+              <option value="">All Categories</option>
+            </select>
+            <select id="sortFilter" onchange="filterProducts()">
+              <option value="">Sort By</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name">Name A-Z</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+          <!-- Products loaded dynamically -->
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="page-cart" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">shopping_cart</span> Your Cart</h1>
+        </div>
+        <div class="cart-layout">
+          <div class="cart-items" id="cartItems">
+            <div class="empty-state" id="emptyCart">
+              <span class="material-symbols-outlined"
+                style="font-size:80px;color:var(--text-tertiary)">remove_shopping_cart</span>
+              <h3>Your cart is empty</h3>
+              <p>Start scanning products to add items</p>
+              <button class="btn btn-primary" onclick="navigateTo('scan')">Start Shopping</button>
+            </div>
+          </div>
+          <div class="cart-summary" id="cartSummary" style="display:none;">
+            <div class="summary-card">
+              <h3>Order Summary</h3>
+              <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0.00</span></div>
+              <div class="summary-row"><span>GST (18%)</span><span id="cartTax">₹0.00</span></div>
+              <div class="summary-row discount" id="discountRow" style="display:none;">
+                <span>Discount</span><span id="cartDiscount">-₹0.00</span>
+              </div>
+              <hr>
+              <div class="summary-row total"><span>Total</span><span id="cartTotal">₹0.00</span></div>
+              <div class="coupon-input">
+                <input type="text" id="couponCode" placeholder="Enter coupon code">
+                <button class="btn btn-outline" onclick="applyCoupon()">Apply</button>
+              </div>
+              <p class="coupon-hint">Try: WELCOME10, FLAT50, SAVE20</p>
+              <button class="btn btn-primary btn-full" onclick="proceedToCheckout()">
+                <span class="material-symbols-outlined">payment</span> Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="page-checkout" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">payment</span> Checkout</h1>
+        </div>
+        <div class="checkout-layout">
+          <div class="checkout-card">
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+              <label class="payment-option selected">
+                <input type="radio" name="paymentMethod" value="card" checked onchange="selectPayment(this)">
+                <div class="payment-option-content">
+                  <span class="material-symbols-outlined">credit_card</span>
+                  <span>Debit/Credit Card</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="upi" onchange="selectPayment(this)">
+                <div class="payment-option-content">
+                  <span class="material-symbols-outlined">account_balance</span>
+                  <span>UPI Payment</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="wallet" onchange="selectPayment(this)">
+                <div class="payment-option-content">
+                  <span class="material-symbols-outlined">account_balance_wallet</span>
+                  <span>Digital Wallet</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="cash" onchange="selectPayment(this)">
+                <div class="payment-option-content">
+                  <span class="material-symbols-outlined">payments</span>
+                  <span>Cash on Counter</span>
+                </div>
+              </label>
+            </div>
+            <div id="cardInputs" class="card-inputs">
+              <div class="form-group">
+                <label>Card Number (Simulated)</label>
+                <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                <div class="form-group"><label>CVV</label><input type="password" placeholder="***" maxlength="3"></div>
+              </div>
+            </div>
+            <div class="checkout-total">
+              <span>Total Amount:</span>
+              <span class="checkout-amount" id="checkoutAmount">₹0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full btn-lg" onclick="processPayment()" id="payBtn">
+              <span class="material-symbols-outlined">lock</span> Pay Securely
+            </button>
+            <p class="secure-note"><span class="material-symbols-outlined" style="font-size:14px">shield</span> 256-bit
+              SSL Encrypted | Fraud Detection Enabled</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER SUCCESS PAGE -->
+    <section id="page-order-success" class="page">
+      <div class="container" style="text-align:center;padding-top:60px;">
+        <div class="success-animation">
+          <span class="material-symbols-outlined success-icon">check_circle</span>
+        </div>
+        <h1 class="gradient-text">Payment Successful!</h1>
+        <p id="successOrderNumber" style="font-size:18px;margin:10px 0;">Order #SNG-XXXXX</p>
+        <p id="successTransactionId" style="color:var(--text-secondary);">Transaction ID: TXN-XXXXX</p>
+        <div class="success-details" id="successDetails">
+          <div class="detail-item"><span>Amount Paid</span><span id="successAmount">₹0.00</span></div>
+          <div class="detail-item"><span>Payment Method</span><span id="successMethod">Card</span></div>
+          <div class="detail-item"><span>Invoice Number</span><span id="successInvoice">INV-XXXXX</span></div>
+        </div>
+        <div class="success-actions">
+          <a class="btn btn-primary" id="downloadInvoice" href="#" target="_blank">
+            <span class="material-symbols-outlined">download</span> Download Invoice
+          </a>
+          <button class="btn btn-outline" onclick="navigateTo('orders')">
+            <span class="material-symbols-outlined">receipt_long</span> View Orders
+          </button>
+          <button class="btn btn-outline" onclick="navigateTo('home')">
+            <span class="material-symbols-outlined">home</span> Go Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="page-orders" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">receipt_long</span> My Orders</h1>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- BARCODE GENERATOR PAGE -->
+    <section id="page-barcode-gen" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">qr_code_2</span> Barcode Generator</h1>
+          <p>Generate printable barcode stickers for your products</p>
+        </div>
+        <div class="barcode-gen-layout">
+          <div class="barcode-products-panel">
+            <div class="form-group">
+              <div class="input-icon">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" id="barcodeProductSearch" placeholder="Search products...">
+              </div>
+            </div>
+            <div id="barcodeProductList" class="barcode-product-list"></div>
+          </div>
+          <div class="barcode-preview-panel" id="barcodePreviewSection" style="display:none;">
+            <div class="barcode-sticker-card">
+              <h3 id="bcProductName">Product Name</h3>
+              <p class="bc-brand" id="bcProductBrand">Brand</p>
+              <div class="barcode-svg-container">
+                <svg id="barcodeCanvas"></svg>
+              </div>
+              <div class="bc-price-row">
+                <span class="bc-price" id="bcProductPrice">₹0</span>
+                <span class="bc-mrp" id="bcProductMrp"></span>
+                <span class="bc-weight" id="bcProductWeight"></span>
+              </div>
+            </div>
+            <div class="barcode-actions">
+              <button class="btn btn-primary" onclick="downloadBarcode()">
+                <span class="material-symbols-outlined">download</span> Download Sticker
+              </button>
+              <button class="btn btn-outline" onclick="printBarcode()">
+                <span class="material-symbols-outlined">print</span> Print Barcode
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="page-profile" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">person</span> Profile</h1>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <span class="material-symbols-outlined" style="font-size:80px">account_circle</span>
+            </div>
+            <h3 id="profileName">User Name</h3>
+            <p id="profileEmail">user@email.com</p>
+            <span class="badge" id="profileRole">Customer</span>
+          </div>
+          <div class="profile-details">
+            <form id="profileForm" onsubmit="updateProfile(event)">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profName">
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="profPhone">
+              </div>
+              <div class="form-group">
+                <label>Street Address</label>
+                <input type="text" id="profStreet">
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>City</label><input type="text" id="profCity"></div>
+                <div class="form-group"><label>State</label><input type="text" id="profState"></div>
+                <div class="form-group"><label>ZIP</label><input type="text" id="profZip"></div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span class="material-symbols-outlined">save</span> Save Changes
+              </button>
+            </form>
+            <div id="shoppingInsights" class="shopping-insights" style="display:none;margin-top:24px;"></div>
+            <div class="login-history">
+              <h3>Recent Login Activity</h3>
+              <div id="loginHistoryList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <div class="footer-brand">
+            <span class="material-symbols-outlined">qr_code_scanner</span>
+            <span>Scan<span class="brand-accent">&</span>Go</span>
+          </div>
+          <p>India's smartest self-checkout platform. Scan, pay, and go — no queues, no hassle.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="navigateTo('home')">Home</a>
+          <a href="#" onclick="navigateTo('products')">Products</a>
+          <a href="#" onclick="navigateTo('scan')">Scan & Pay</a>
+          <a href="#" onclick="navigateTo('cart')">My Cart</a>
+        </div>
+        <div class="footer-section">
+          <h4>Account</h4>
+          <a href="#" onclick="navigateTo('profile')">Profile</a>
+          <a href="#" onclick="navigateTo('orders')">Order History</a>
+          <a href="/admin.html">Admin Dashboard</a>
+        </div>
+        <div class="footer-section">
+          <h4>Technology</h4>
+          <p class="footer-tech">Built with Node.js, Express, MongoDB, Chart.js & AI-powered recommendations.</p>
+          <div class="footer-badges">
+            <span class="footer-badge">Node.js</span>
+            <span class="footer-badge">MongoDB</span>
+            <span class="footer-badge">Express</span>
+            <span class="footer-badge">AI/ML</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Scan & Go — Smart Self-Checkout System. Final Year Project.</p>
+        <p>Built with ❤️ for academic excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== TOAST NOTIFICATIONS ========== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ========== CDN Libraries ========== -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/barcode-generator.js"></script>
+</body>
+
+</html>

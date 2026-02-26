@@ -1,0 +1,27 @@
+{
+  "name": "Scan & Go - Smart Self-Checkout",
+  "short_name": "Scan & Go",
+  "description": "Smart Self-Checkout System for modern retail stores. Scan products, manage cart, and checkout seamlessly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "utilities"],
+  "lang": "en-IN"
+}
