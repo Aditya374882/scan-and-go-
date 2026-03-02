@@ -12,13 +12,20 @@ const { v4: uuidv4 } = require('uuid');
 // @route   POST /api/orders/checkout
 exports.checkout = async (req, res) => {
     try {
-        const { paymentMethod = 'card' } = req.body;
+        const { paymentMethod = 'card', deliveryMode = 'pickup', deliveryAddress = null } = req.body;
 
         // Get user's cart
         const cart = await Cart.findOne({ user: req.user.id }).populate('items.product');
 
         if (!cart || cart.items.length === 0) {
             return res.status(400).json({ success: false, error: 'Cart is empty' });
+        }
+
+        // Validate delivery address for home delivery
+        if (deliveryMode === 'delivery') {
+            if (!deliveryAddress || !deliveryAddress.street || !deliveryAddress.city) {
+                return res.status(400).json({ success: false, error: 'Delivery address is required for home delivery' });
+            }
         }
 
         // Validate stock and build order items
@@ -45,11 +52,25 @@ exports.checkout = async (req, res) => {
         const subtotal = orderItems.reduce((sum, item) => sum + item.total, 0);
         const tax = Math.round(subtotal * 0.18 * 100) / 100;
         const discount = cart.couponDiscount || 0;
-        const total = Math.round((subtotal + tax - discount) * 100) / 100;
+
+        // Delivery charges: ₹40 flat, free above ₹500
+        let deliveryCharges = 0;
+        if (deliveryMode === 'delivery') {
+            deliveryCharges = subtotal >= 500 ? 0 : 40;
+        }
+
+        const total = Math.round((subtotal + tax - discount + deliveryCharges) * 100) / 100;
 
         // Generate order number
         const orderNumber = 'SNG-' + Date.now().toString(36).toUpperCase() + '-' +
             Math.random().toString(36).substr(2, 4).toUpperCase();
+
+        // Estimated delivery: 2 days from now for delivery orders
+        let estimatedDelivery = null;
+        if (deliveryMode === 'delivery') {
+            estimatedDelivery = new Date();
+            estimatedDelivery.setDate(estimatedDelivery.getDate() + 2);
+        }
 
         // Create order
         const order = await Order.create({
@@ -63,7 +84,12 @@ exports.checkout = async (req, res) => {
             total,
             paymentMethod,
             paymentStatus: 'pending',
-            status: 'processing'
+            status: 'processing',
+            deliveryMode,
+            deliveryAddress: deliveryMode === 'delivery' ? deliveryAddress : undefined,
+            deliveryStatus: deliveryMode === 'delivery' ? 'pending' : undefined,
+            deliveryCharges,
+            estimatedDelivery
         });
 
         // Update coupon usage if applied

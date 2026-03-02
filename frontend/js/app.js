@@ -62,9 +62,11 @@ function navigateTo(page) {
         case 'products': loadProducts(); break;
         case 'cart': loadCart(); break;
         case 'orders': loadOrders(); break;
-        case 'profile': loadProfile(); loadShoppingInsights(); break;
-        case 'home': loadRecommendations(); break;
+        case 'profile': loadProfile(); loadShoppingInsights(); if (typeof loadOrderHistoryChart === 'function') loadOrderHistoryChart(); break;
+        case 'home': loadRecommendations(); if (typeof loadTrendingProducts === 'function') loadTrendingProducts(); break;
         case 'barcode-gen': loadBarcodeProducts(); break;
+        case 'checkout': if (typeof toggleDeliveryMode === 'function') toggleDeliveryMode('pickup'); break;
+        case 'wishlist': if (typeof loadWishlist === 'function') loadWishlist(); break;
     }
 
     // Auth check for protected pages
@@ -148,9 +150,13 @@ async function loadRecommendations() {
 // ---- Create Product Card HTML ----
 function createProductCard(product, showReason = false) {
     const discount = product.discount || (product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0);
+    const isWishlisted = typeof userWishlist !== 'undefined' && userWishlist.has(product._id);
     return `
     <div class="product-card">
       ${discount > 0 ? `<div class="product-card-badge">${discount}% OFF</div>` : ''}
+      <button class="wishlist-btn ${isWishlisted ? 'wishlisted' : ''}" onclick="event.stopPropagation(); toggleWishlist('${product._id}', this)" title="Wishlist">
+        <span class="material-symbols-outlined">${isWishlisted ? 'favorite' : 'favorite_border'}</span>
+      </button>
       <div class="product-card-img">
         ${product.image && !product.image.includes('default')
             ? `<img src="${product.image}" alt="${product.name}" onerror="this.parentElement.innerHTML='<span class=\\'material-symbols-outlined\\'>inventory_2</span>'">`

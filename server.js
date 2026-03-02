@@ -55,6 +55,8 @@ const adminRoutes = require('./backend/routes/adminRoutes');
 const barcodeRoutes = require('./backend/routes/barcodeRoutes');
 const recommendRoutes = require('./backend/routes/recommendRoutes');
 const analyticsRoutes = require('./backend/routes/analyticsRoutes');
+const wishlistRoutes = require('./backend/routes/wishlistRoutes');
+const reviewRoutes = require('./backend/routes/reviewRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
@@ -65,6 +67,8 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/barcode', barcodeRoutes);
 app.use('/api/recommend', recommendRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 // ============================================
 // Serve Frontend (SPA fallback)

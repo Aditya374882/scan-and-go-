@@ -67,6 +67,8 @@
               Profile</a>
             <a href="#" onclick="navigateTo('orders')"><span class="material-symbols-outlined">receipt_long</span> My
               Orders</a>
+            <a href="#" onclick="navigateTo('wishlist')"><span class="material-symbols-outlined">favorite</span>
+              Wishlist</a>
             <hr>
             <a href="#" onclick="logout()"><span class="material-symbols-outlined">logout</span> Logout</a>
           </div>
@@ -88,23 +90,31 @@
     <!-- HOME PAGE -->
     <section id="page-home" class="page active">
       <div class="hero">
+        <div class="hero-particles">
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+        </div>
         <div class="hero-content">
           <div class="hero-badge">🚀 India's Smart Checkout Revolution</div>
           <h1>Shop Smarter with <span class="gradient-text">Scan & Go</span></h1>
-          <p class="hero-subtitle">Scan products with your phone camera, build your cart digitally, and checkout
-            instantly — no queues, no wait. The future of retail is here.</p>
+          <p class="hero-subtitle">Scan products in-store or order from home — build your cart digitally, checkout
+            instantly with multiple payment options. No queues, no wait!</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" onclick="navigateTo('scan')">
               <span class="material-symbols-outlined">qr_code_scanner</span> Start Scanning
             </button>
             <button class="btn btn-outline btn-lg" onclick="navigateTo('products')">
-              <span class="material-symbols-outlined">storefront</span> Browse Products
+              <span class="material-symbols-outlined">local_shipping</span> Order from Home
             </button>
           </div>
           <div class="hero-stats">
             <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Products</span></div>
             <div class="stat"><span class="stat-number">10K+</span><span class="stat-label">Happy Customers</span></div>
-            <div class="stat"><span class="stat-number">99.9%</span><span class="stat-label">Uptime</span></div>
+            <div class="stat"><span class="stat-number">₹0</span><span class="stat-label">Delivery 500+</span></div>
           </div>
         </div>
         <div class="hero-visual">
@@ -156,6 +166,44 @@
             <p>Enterprise-grade security with JWT auth, encryption, and fraud detection.</p>
           </div>
         </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <div class="how-it-works-section">
+        <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+        <div class="how-it-works-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Scan or Browse</h3>
+            <p>Use your phone camera to scan barcodes in-store, or browse our catalog from home and add products to
+              cart.</p>
+          </div>
+          <div class="step-connector">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Review Cart</h3>
+            <p>Check your items, apply coupon codes for discounts, and see real-time total with GST calculation.</p>
+          </div>
+          <div class="step-connector">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Pay & Get Delivered</h3>
+            <p>Pay securely via Card, UPI or Wallet. Pick up in-store or get it delivered to your doorstep!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Products -->
+      <div class="trending-section" id="trendingSection" style="display:none;">
+        <div class="trending-header">
+          <h2>🔥 Trending <span class="gradient-text">Now</span></h2>
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('products')">View All</button>
+        </div>
+        <div class="trending-scroll" id="trendingProducts"></div>
       </div>
 
       <!-- Recommendations -->
@@ -459,7 +507,81 @@
           <h1><span class="material-symbols-outlined">payment</span> Checkout</h1>
         </div>
         <div class="checkout-layout">
+          <!-- Checkout Step Indicators -->
+          <div class="checkout-steps">
+            <div class="checkout-step completed">
+              <span class="checkout-step-number">✓</span>
+              <span class="checkout-step-label">Cart</span>
+            </div>
+            <div class="checkout-step-divider completed"></div>
+            <div class="checkout-step active">
+              <span class="checkout-step-number">2</span>
+              <span class="checkout-step-label">Delivery & Payment</span>
+            </div>
+            <div class="checkout-step-divider"></div>
+            <div class="checkout-step">
+              <span class="checkout-step-number">3</span>
+              <span class="checkout-step-label">Confirmation</span>
+            </div>
+          </div>
+
           <div class="checkout-card">
+            <!-- Delivery Mode Section -->
+            <div class="delivery-section">
+              <h3><span class="material-symbols-outlined">local_shipping</span> Delivery Mode</h3>
+              <div class="delivery-mode-toggle">
+                <label class="delivery-mode-option selected" onclick="toggleDeliveryMode('pickup')">
+                  <input type="radio" name="deliveryMode" value="pickup" checked>
+                  <div class="delivery-mode-content">
+                    <span class="material-symbols-outlined">store</span>
+                    <span class="mode-title">🏪 In-Store Pickup</span>
+                    <span class="mode-desc">Pick up from store counter</span>
+                  </div>
+                </label>
+                <label class="delivery-mode-option" onclick="toggleDeliveryMode('delivery')">
+                  <input type="radio" name="deliveryMode" value="delivery">
+                  <div class="delivery-mode-content">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <span class="mode-title">🚚 Home Delivery</span>
+                    <span class="mode-desc">Delivered to your doorstep</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Delivery Address Form (hidden by default) -->
+              <div id="deliveryAddressForm" class="delivery-address-form" style="display:none;">
+                <h4><span class="material-symbols-outlined">location_on</span> Delivery Address</h4>
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" id="delName" placeholder="Receiver's name">
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <div class="input-icon">
+                    <span class="material-symbols-outlined">phone</span>
+                    <input type="tel" id="delPhone" placeholder="10-digit phone number">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Street Address</label>
+                  <input type="text" id="delStreet" placeholder="House no., Street, Area">
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>City</label><input type="text" id="delCity" placeholder="City"></div>
+                  <div class="form-group"><label>State</label><input type="text" id="delState" placeholder="State">
+                  </div>
+                  <div class="form-group"><label>PIN Code</label><input type="text" id="delZip" placeholder="PIN Code">
+                  </div>
+                </div>
+                <div class="delivery-charges-row" id="deliveryChargesRow">
+                  <span class="charges-label">
+                    <span class="material-symbols-outlined">local_shipping</span> Delivery Charges
+                  </span>
+                  <span class="charges-amount" id="deliveryChargesAmount">₹40.00</span>
+                </div>
+              </div>
+            </div>
+
             <h3>Payment Method</h3>
             <div class="payment-methods">
               <label class="payment-option selected">
@@ -484,10 +606,10 @@
                 </div>
               </label>
               <label class="payment-option">
-                <input type="radio" name="paymentMethod" value="cash" onchange="selectPayment(this)">
+                <input type="radio" name="paymentMethod" value="cod" onchange="selectPayment(this)">
                 <div class="payment-option-content">
                   <span class="material-symbols-outlined">payments</span>
-                  <span>Cash on Counter</span>
+                  <span>Cash on Delivery</span>
                 </div>
               </label>
             </div>
@@ -527,6 +649,9 @@
         <div class="success-details" id="successDetails">
           <div class="detail-item"><span>Amount Paid</span><span id="successAmount">₹0.00</span></div>
           <div class="detail-item"><span>Payment Method</span><span id="successMethod">Card</span></div>
+          <div class="detail-item"><span>Delivery Mode</span><span id="successDeliveryMode">In-Store Pickup</span></div>
+          <div class="detail-item" id="successDeliveryRow" style="display:none;"><span>Estimated Delivery</span><span
+              id="successEstDelivery">--</span></div>
           <div class="detail-item"><span>Invoice Number</span><span id="successInvoice">INV-XXXXX</span></div>
         </div>
         <div class="success-actions">
@@ -596,12 +721,34 @@
       </div>
     </section>
 
+    <!-- WISHLIST PAGE -->
+    <section id="page-wishlist" class="page">
+      <div class="container">
+        <div class="page-header">
+          <h1><span class="material-symbols-outlined">favorite</span> My Wishlist</h1>
+        </div>
+        <div class="wishlist-grid" id="wishlistGrid">
+          <div class="empty-state" style="grid-column: 1/-1;">
+            <span class="material-symbols-outlined"
+              style="font-size:80px;color:var(--text-tertiary)">favorite_border</span>
+            <h3>Your wishlist is empty</h3>
+            <p>Browse products and tap ❤️ to save them here</p>
+            <button class="btn btn-primary" onclick="navigateTo('products')">Browse Products</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROFILE PAGE -->
     <section id="page-profile" class="page">
       <div class="container">
         <div class="page-header">
           <h1><span class="material-symbols-outlined">person</span> Profile</h1>
         </div>
+
+        <!-- Order History Chart -->
+        <div class="order-chart-section" id="orderHistoryChart" style="display:none;"></div>
+
         <div class="profile-layout">
           <div class="profile-card">
             <div class="profile-avatar">
@@ -703,6 +850,8 @@
   <script src="js/checkout.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/barcode-generator.js"></script>
+  <script src="js/delivery.js"></script>
+  <script src="js/features.js"></script>
 </body>
 
 </html>

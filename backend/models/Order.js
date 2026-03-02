@@ -74,6 +74,32 @@ const orderSchema = new mongoose.Schema({
         enum: ['processing', 'completed', 'cancelled'],
         default: 'processing'
     },
+    deliveryMode: {
+        type: String,
+        enum: ['pickup', 'delivery'],
+        default: 'pickup'
+    },
+    deliveryAddress: {
+        name: { type: String, default: null },
+        phone: { type: String, default: null },
+        street: { type: String, default: null },
+        city: { type: String, default: null },
+        state: { type: String, default: null },
+        zip: { type: String, default: null }
+    },
+    deliveryStatus: {
+        type: String,
+        enum: ['pending', 'confirmed', 'shipped', 'out_for_delivery', 'delivered'],
+        default: 'pending'
+    },
+    deliveryCharges: {
+        type: Number,
+        default: 0
+    },
+    estimatedDelivery: {
+        type: Date,
+        default: null
+    },
     createdAt: {
         type: Date,
         default: Date.now
